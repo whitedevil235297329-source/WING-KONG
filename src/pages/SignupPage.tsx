@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, KeyRound, Mail, Phone, RefreshCw, User } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { authService } from '../services/authService';
+import { loginWithGoogle } from '../supabaseClient.js';
 import { WingKongLogo } from '../components/BrandMark';
 
 export function SignupPage() {
@@ -34,10 +35,12 @@ export function SignupPage() {
 
   const handleGoogleSignup = async () => {
     setError('');
+    setLoading(true);
     try {
-      await authService.signInWithGoogle('/auth/callback');
+      await loginWithGoogle('/auth/callback');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not start Google sign-up.');
+      setLoading(false);
     }
   };
 

@@ -1,4 +1,4 @@
-import { supabase, isSupabaseConfigured } from '../lib/supabase';
+import { supabase, isSupabaseConfigured, loginWithGoogle } from '../supabaseClient.js';
 
 export interface SignupMetadata {
   name: string;
@@ -61,20 +61,7 @@ export const authService = {
   },
 
   async signInWithGoogle(redirectPath = '/auth/callback') {
-    if (!supabase) {
-      throw new Error('Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.');
-    }
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: {
-        redirectTo: `${window.location.origin}${redirectPath}`,
-        queryParams: {
-          access_type: 'offline',
-          prompt: 'select_account',
-        },
-      },
-    });
-    if (error) throw error;
+    return loginWithGoogle(redirectPath);
   },
 
   async signInWithPassword(email: string, password: string) {
